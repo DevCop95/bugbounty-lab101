@@ -1,6 +1,20 @@
 # Dependency and model checks on WSL 2
 
-We tested five tools on **Ubuntu 26.04 LTS under WSL 2** (x86-64) on December 17, 2026. Each check used a small local example. OSV-Scanner also queried public package metadata. The lab does not install these tools.
+## Check the defensive registry
+
+From the repository root, use Bash to list the five optional tools and check which commands are on your `PATH`.
+
+```bash
+source auto-scanner/tools/registry.sh
+search_by_category defensive
+check_defensive_tools
+```
+
+`check_defensive_tools` reports each command and returns `1` if any are missing. It does not install or run the tools. The registry uses `unrated` for these tasks because they have no assigned risk score.
+
+## Functional tests
+
+On December 17, 2026, we looked up each command in the registry and ran it on **Ubuntu 26.04 LTS under WSL 2** (x86-64). Each check used a small local example. OSV-Scanner also queried public package metadata.
 
 | Tool and version        | Observed result                                                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------- |

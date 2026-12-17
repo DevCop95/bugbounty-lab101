@@ -13,6 +13,7 @@
 
 ### Bug Bounty Workspace for HackerOne Researchers
 
+[![Release v1.4.0](https://img.shields.io/badge/release-v1.4.0-2563EB?style=for-the-badge)](https://github.com/DevCop95/bugbounty-lab101/releases/tag/v1.4.0)
 [![Stars](https://img.shields.io/github/stars/DevCop95/bugbounty-lab101?style=for-the-badge&color=FFD700)](https://github.com/DevCop95/bugbounty-lab101/stargazers)
 [![Forks](https://img.shields.io/github/forks/DevCop95/bugbounty-lab101?style=for-the-badge&color=557C94)](https://github.com/DevCop95/bugbounty-lab101/network/members)
 [![License](https://img.shields.io/github/license/DevCop95/bugbounty-lab101?style=for-the-badge&color=00CA4E)](LICENSE)
@@ -22,6 +23,14 @@
 [![Scope rules](https://img.shields.io/badge/Scope-Rules-00CA4E?style=for-the-badge)](#important-rules)
 
 </div>
+
+---
+
+## What's new in v1.4.0
+
+The new `defensive` category lists OpenSSF Scorecard, Trivy, OSV-Scanner, ModelScan and Promptfoo. After loading the registry in Bash, run `check_defensive_tools` to see which commands are on your `PATH`.
+
+See the [WSL 2 results and ModelScan compatibility fix](docs/recursos/wsl-checks.md), the updated [phase table](#tool-matrix-by-phase) and the [release notes](https://github.com/DevCop95/bugbounty-lab101/releases/tag/v1.4.0).
 
 ---
 

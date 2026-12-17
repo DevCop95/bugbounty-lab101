@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.0] - 2026-12-17
+
+### Added
+
+- A `defensive` registry category for OpenSSF Scorecard, Trivy, OSV-Scanner, ModelScan and Promptfoo. After loading the registry, `check_defensive_tools` lists their availability without running them. It returns `1` if any command is missing.
+- [WSL 2 test results](docs/recursos/wsl-checks.md) for all five tools, including a reproducible ModelScan 0.8.8 setup with Python 3.12 and NumPy 1.26.4.
+- Regression tests for registry lookups and missing commands.
+
+### Changed
+
+- Replaced the README phase diagram with a mobile-friendly table and clarified the registry totals. The 644 entries across 15 categories represent 469 distinct names.
+- Updated the Gitleaks action to v3.0.0.
+
 ## [1.3.0] - 2026-11-19
 
 ### Added

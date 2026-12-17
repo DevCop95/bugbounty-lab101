@@ -18,8 +18,8 @@
 [![License](https://img.shields.io/github/license/DevCop95/bugbounty-lab101?style=for-the-badge&color=00CA4E)](LICENSE)
 [![HackerOne](https://img.shields.io/badge/HackerOne-Workbench-000000?style=for-the-badge&logo=hackerone&logoColor=white)](https://hackerone.com/)
 [![Kali Linux](https://img.shields.io/badge/Kali-Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)](https://www.kali.org/)
-[![Tools](https://img.shields.io/badge/400%2B-Tools-FF6B35?style=for-the-badge)]()
-[![Scope Safe](https://img.shields.io/badge/Scope-Enforced-00CA4E?style=for-the-badge)]()
+[![400+ tools](https://img.shields.io/badge/400%2B-Tools-FF6B35?style=for-the-badge)](#arsenal-stats)
+[![Scope rules](https://img.shields.io/badge/Scope-Rules-00CA4E?style=for-the-badge)](#important-rules)
 
 </div>
 
@@ -40,6 +40,7 @@
 - [Important Rules](#important-rules)
 - [Troubleshooting](#troubleshooting)
 - [Learning Resources](#learning-resources)
+- [Arsenal Stats](#arsenal-stats)
 - [Changelog](#changelog)
 
 ---
@@ -129,14 +130,14 @@ cp t3mp3st/.env.example t3mp3st/.env
 
 ### What T3MP3ST provides
 
-| Feature | Description |
-|---------|-------------|
-| War Room UI | Web interface for mission planning and execution |
-| Recon Engine | nmap, DNS, HTTP fingerprinting — 90.1% pass@1 on XBEN |
-| Exploit Loop | 8-operator kill chain (Recon → Scanner → Exploiter → ...) |
-| Payload DB | 200+ payloads (SQLi, XSS, SSTI, LFI, SSRF, CMDi, XXE) |
-| MCP Server | `node t3mp3st/dist/mcp-server.js` for agent integration |
-| Evidence Vault | Persistent findings, evidence, and retest tracking |
+| Feature        | Description                                               |
+| -------------- | --------------------------------------------------------- |
+| War Room UI    | Web interface for mission planning and execution          |
+| Recon Engine   | nmap, DNS, HTTP fingerprinting — 90.1% pass@1 on XBEN     |
+| Exploit Loop   | 8-operator kill chain (Recon → Scanner → Exploiter → ...) |
+| Payload DB     | 200+ payloads (SQLi, XSS, SSTI, LFI, SSRF, CMDi, XXE)     |
+| MCP Server     | `node t3mp3st/dist/mcp-server.js` for agent integration   |
+| Evidence Vault | Persistent findings, evidence, and retest tracking        |
 
 ### Keyless mode
 
@@ -148,28 +149,28 @@ T3MP3ST works without API keys by connecting your local AI agent (Claude Code, C
 
 <div align="center">
 
-| Command | Description | Example |
-|---------|-------------|---------|
-| `bugbounty-hunter.sh new <prog>` | Create scope tracker for a program | `./bugbounty-hunter.sh new acme-corp` |
-| `bugbounty-hunter.sh scope <target>` | Verify target is in scope (+ policy summary) | `./bugbounty-hunter.sh scope target.com` |
-| `bugbounty-hunter.sh scope-explain <t>` | Explain matching rule, port/path, header, rate limit | `./bugbounty-hunter.sh scope-explain https://target.com/api` |
-| `bugbounty-hunter.sh scope-audit` | Audit `programs/*.md` for errors, staleness, conflicts | `./bugbounty-hunter.sh scope-audit` |
-| `bugbounty-hunter.sh scope-import <f> <p>` | Import H1 CSV / JSON / TXT into `programs/<p>.md` | `./bugbounty-hunter.sh scope-import h1.csv acme` |
-| `bugbounty-hunter.sh scope-export <fmt>` | Export active scope (`burp`, `json`, `txt`, `domains`, `wildcards`, `cidrs`) | `./bugbounty-hunter.sh scope-export burp acme burp.json` |
-| `bugbounty-hunter.sh scope-diff <o> <n>` | Diff Added/Removed rules between two scope files | `./bugbounty-hunter.sh scope-diff old.md new.csv` |
-| `bugbounty-hunter.sh resolve <host>` | Detect local DNS hijacking / sinkholes | `./bugbounty-hunter.sh resolve target.com` |
-| `bugbounty-hunter.sh full <target>` | Full pipeline (`--resume`, `--fresh`, `--rate-limit N`, `--passive-only`) | `./bugbounty-hunter.sh full target.com --resume` |
-| `bugbounty-hunter.sh recon <target>` | Recon (`parse-httpx`, `clean-urls`, baseline diff) | `./bugbounty-hunter.sh recon target.com --passive-only` |
-| `bugbounty-hunter.sh report <target>` | Render H1 template + recon/vuln telemetry table | `./bugbounty-hunter.sh report target.com` |
-| `browser_capture.sh <url>` | Headless Chromium traffic/XHR/WS + body redaction | `./auto-scanner/integrations/browser_capture.sh https://target.com` |
-| `scripts/duplicate_check.py <q>` | Check past reports + build Hacktivity query | `python3 scripts/duplicate_check.py "idor booking"` |
-| `pentest.sh <url>` | Generic arsenal (400+ tools) | `pentest.sh https://target.com` |
-| `pentest.sh matrix` | Full tool matrix | `pentest.sh matrix` |
-| `pentest.sh search <function>` | Search for a tool | `pentest.sh search sql_injection` |
-| `pentest.sh express <url>` | Express scan | `pentest.sh express https://target.com` |
-| `pentest.sh install` | Install missing tools | `pentest.sh install` |
-| `./start-server.sh` | Start T3MP3ST War Room (AI-powered) | `./start-server.sh` |
-| `npm run server` | Start T3MP3ST from t3mp3st/ dir | `cd t3mp3st && npm run server` |
+| Command                                    | Description                                                                  | Example                                                             |
+| ------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `bugbounty-hunter.sh new <prog>`           | Create scope tracker for a program                                           | `./bugbounty-hunter.sh new acme-corp`                               |
+| `bugbounty-hunter.sh scope <target>`       | Verify target is in scope (+ policy summary)                                 | `./bugbounty-hunter.sh scope target.com`                            |
+| `bugbounty-hunter.sh scope-explain <t>`    | Explain matching rule, port/path, header, rate limit                         | `./bugbounty-hunter.sh scope-explain https://target.com/api`        |
+| `bugbounty-hunter.sh scope-audit`          | Audit `programs/*.md` for errors, staleness, conflicts                       | `./bugbounty-hunter.sh scope-audit`                                 |
+| `bugbounty-hunter.sh scope-import <f> <p>` | Import H1 CSV / JSON / TXT into `programs/<p>.md`                            | `./bugbounty-hunter.sh scope-import h1.csv acme`                    |
+| `bugbounty-hunter.sh scope-export <fmt>`   | Export active scope (`burp`, `json`, `txt`, `domains`, `wildcards`, `cidrs`) | `./bugbounty-hunter.sh scope-export burp acme burp.json`            |
+| `bugbounty-hunter.sh scope-diff <o> <n>`   | Diff Added/Removed rules between two scope files                             | `./bugbounty-hunter.sh scope-diff old.md new.csv`                   |
+| `bugbounty-hunter.sh resolve <host>`       | Detect local DNS hijacking / sinkholes                                       | `./bugbounty-hunter.sh resolve target.com`                          |
+| `bugbounty-hunter.sh full <target>`        | Full pipeline (`--resume`, `--fresh`, `--rate-limit N`, `--passive-only`)    | `./bugbounty-hunter.sh full target.com --resume`                    |
+| `bugbounty-hunter.sh recon <target>`       | Recon (`parse-httpx`, `clean-urls`, baseline diff)                           | `./bugbounty-hunter.sh recon target.com --passive-only`             |
+| `bugbounty-hunter.sh report <target>`      | Render H1 template + recon/vuln telemetry table                              | `./bugbounty-hunter.sh report target.com`                           |
+| `browser_capture.sh <url>`                 | Headless Chromium traffic/XHR/WS + body redaction                            | `./auto-scanner/integrations/browser_capture.sh https://target.com` |
+| `scripts/duplicate_check.py <q>`           | Check past reports + build Hacktivity query                                  | `python3 scripts/duplicate_check.py "idor booking"`                 |
+| `pentest.sh <url>`                         | Generic arsenal (400+ tools)                                                 | `pentest.sh https://target.com`                                     |
+| `pentest.sh matrix`                        | Full tool matrix                                                             | `pentest.sh matrix`                                                 |
+| `pentest.sh search <function>`             | Search for a tool                                                            | `pentest.sh search sql_injection`                                   |
+| `pentest.sh express <url>`                 | Express scan                                                                 | `pentest.sh express https://target.com`                             |
+| `pentest.sh install`                       | Install missing tools                                                        | `pentest.sh install`                                                |
+| `./start-server.sh`                        | Start T3MP3ST War Room (AI-powered)                                          | `./start-server.sh`                                                 |
+| `npm run server`                           | Start T3MP3ST from t3mp3st/ dir                                              | `cd t3mp3st && npm run server`                                      |
 
 </div>
 
@@ -449,14 +450,17 @@ See troubleshooting in `legacy-vm-practice/README.md` (Host-Only Adapter, NAT, f
 
 <div align="center">
 
-| Resource | Focus |
-|----------|-------|
-| [Hacker101](https://www.hacker101.com/) | CTFs + HackerOne videos, badges for private programs |
-| [HackerOne Hacktivity](https://hackerone.com/hacktivity) | Public reports — study quality and avoid duplicates |
-| [HackerOne Directory](https://hackerone.com/directory/programs) | Choose program by scope and response stats |
-| [PortSwigger Web Security Academy](https://portswigger.net/web-security) | Technical fundamentals of web vulnerabilities |
+| Resource                                                                 | Focus                                                |
+| ------------------------------------------------------------------------ | ---------------------------------------------------- |
+| [Hacker101](https://www.hacker101.com/)                                  | CTFs + HackerOne videos, badges for private programs |
+| [HackerOne Hacktivity](https://hackerone.com/hacktivity)                 | Public reports — study quality and avoid duplicates  |
+| [HackerOne Directory](https://hackerone.com/directory/programs)          | Choose program by scope and response stats           |
+| [PortSwigger Web Security Academy](https://portswigger.net/web-security) | Technical fundamentals of web vulnerabilities        |
+| [Dependency and model safety][safety]                                    | Package inventories, licenses and AI model checks    |
 
 </div>
+
+[safety]: docs/recursos/learning-resources.md#dependency-and-model-safety
 
 Full list at [`docs/recursos/learning-resources.md`](docs/recursos/learning-resources.md).
 
@@ -484,23 +488,14 @@ Full list at [`docs/recursos/learning-resources.md`](docs/recursos/learning-reso
 
 ## Arsenal Stats
 
-<div align="center">
+The **400+ tools** badge counts distinct names in `auto-scanner/tools/registry.sh`. A tool listed in several categories counts once. Names are case-sensitive.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                                                                 │
-│   RECON              200+ tools   ████████████████ 100%         │
-│   ENUMERATION         60+ tools   ██████████░░░░░░  60%         │
-│   WEB                 20+ tools   ████░░░░░░░░░░░░  20%         │
-│   EXPLOITATION        80+ tools   ████████████████  80%         │
-│   POST-EXPLOIT        50+ tools   ████████████░░░░  60%         │
-│                                                                 │
-│   TOTAL: 400+ categorized tools                                 │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-</div>
+| Registry snapshot at `41e539c`   | Count |
+| -------------------------------- | ----: |
+| Categories                       |    14 |
+| All entries, including repeats   |   639 |
+| Distinct category and name pairs |   572 |
+| Distinct tool names              |   464 |
 
 ---
 

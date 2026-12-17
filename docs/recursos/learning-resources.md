@@ -27,6 +27,26 @@
 - **Bug Bounty Bootcamp** - Vickie Li (book, complete methodology recon → report)
 - **The Bug Hunter's Methodology (TBHM)** - Jason Haddix (talks and repo, large-scale recon reference)
 
+## Dependency and Model Safety
+
+These references cover dependencies, container images and AI models. The lab does not install or run these tools.
+
+| Resource                       | What to check                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------- |
+| [OpenSSF Scorecard][scorecard] | Review how maintainers protect branches and approve code changes.                     |
+| [Trivy][sbom]                  | Compare package versions in each container image’s software bill of materials (SBOM). |
+| [OSV-Scanner][licenses]        | Compare the license summary with the license files in each package.                   |
+| [ModelScan][modelscan]         | Review errors and skipped files before loading a model.                               |
+| [Promptfoo][assertions]        | Check sample responses against the JSON schema your app expects.                      |
+
+**Example.** A model archive contains two weight files. The report shows zero issues but lists one file as skipped. That file is still unverified. Keep the archive isolated until you can verify both files and their origin.
+
+[scorecard]: https://github.com/ossf/scorecard/blob/main/docs/checks.md
+[sbom]: https://trivy.dev/docs/latest/guide/supply-chain/sbom/
+[licenses]: https://google.github.io/osv-scanner/usage/license-scanning/
+[modelscan]: https://github.com/protectai/modelscan
+[assertions]: https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/
+
 ## Practice Platforms
 
 ### HackTheBox

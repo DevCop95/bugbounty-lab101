@@ -180,38 +180,16 @@ All active scanning commands in `bugbounty-hunter.sh` verify scope against activ
 
 ## Tool Matrix by Phase
 
-```
-╔═════════════════════════════════════════════════════════════════════════╗
-║                                                                         ║
-║  PHASE 1          PHASE 2          PHASE 3          PHASE 4             ║
-║  RECON            SCANNING         ENUMERATION      EXPLOITATION        ║
-║                                                                         ║
-║  ┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐          ║
-║  │   nmap    │─▶│   nikto   │─▶│  enum4l   │─▶│  sqlmap   │          ║
-║  │   amass   │   │ gobuster  │   │  smbclnt  │   │metasploit │          ║
-║  │   dig     │   │  whatweb  │   │  ldapsrc  │   │  xsser    │          ║
-║  │   whois   │   │   wfuzz   │   │  rpcclnt  │   │  wpscan   │          ║
-║  └───────────┘   └───────────┘   └───────────┘   └───────────┘          ║
-║        │              │               │               │                 ║
-║        ▼              ▼               ▼               ▼                 ║
-║  ┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐          ║
-║  │  theHarv  │   │   dirb    │   │ snmpwalk  │   │ msfvenom  │          ║
-║  │  recon-ng │   │   ffuf    │   │  nbtscan  │   │ searchsp  │          ║
-║  └───────────┘   └───────────┘   └───────────┘   └───────────┘          ║
-║                                                                         ║
-╠═════════════════════════════════════════════════════════════════════════╣
-║                                                                         ║
-║  PHASE 5          PHASE 6          PHASE 7          PHASE 8             ║
-║  BUSINESS LOGIC   API TESTING      CHAIN ATTACKS    REPORT              ║
-║                                                                         ║
-║  ┌───────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐          ║
-║  │auth flow  │   │  swagger  │   │CORS+CSRF  │   │    H1     │          ║
-║  │race cond  │   │  graphql  │   │SSRF+RCE   │   │  REPORT   │          ║
-║  │mass assn  │   │  nuclei   │   │IDOR+priv  │   │   .md     │          ║
-║  └───────────┘   └───────────┘   └───────────┘   └───────────┘          ║
-║                                                                         ║
-╚═════════════════════════════════════════════════════════════════════════╝
-```
+| Phase             | Tools and notes                                       |
+| ----------------- | ----------------------------------------------------- |
+| 1. Recon          | nmap, amass, dig, whois, theHarv, recon-ng            |
+| 2. Scanning       | nikto, gobuster, whatweb, wfuzz, dirb, ffuf           |
+| 3. Enumeration    | enum4l, smbclnt, ldapsrc, rpcclnt, snmpwalk, nbtscan  |
+| 4. Exploitation   | sqlmap, metasploit, xsser, wpscan, msfvenom, searchsp |
+| 5. Business Logic | auth flow, race cond, mass assn                       |
+| 6. API Testing    | swagger, graphql, nuclei                              |
+| 7. Chain Attacks  | CORS+CSRF, SSRF+RCE, IDOR+priv                        |
+| 8. Report         | H1 report (`.md`)                                     |
 
 ---
 
@@ -462,7 +440,7 @@ See troubleshooting in `legacy-vm-practice/README.md` (Host-Only Adapter, NAT, f
 
 [safety]: docs/recursos/learning-resources.md#dependency-and-model-safety
 
-See the [WSL 2 test results and ModelScan fix](docs/recursos/wsl-checks.md) or browse the [full list of learning resources](docs/recursos/learning-resources.md).
+The registry lists five optional tools under `defensive`. See [how to check local availability and the WSL 2 test results](docs/recursos/wsl-checks.md) or browse the [full list of learning resources](docs/recursos/learning-resources.md).
 
 ---
 
@@ -490,12 +468,12 @@ See the [WSL 2 test results and ModelScan fix](docs/recursos/wsl-checks.md) or b
 
 The **400+ tools** badge counts distinct names in `auto-scanner/tools/registry.sh`. A tool listed in several categories counts once. Names are case-sensitive.
 
-| Registry snapshot at `41e539c`   | Count |
+| Registry contents                | Count |
 | -------------------------------- | ----: |
-| Categories                       |    14 |
-| All entries, including repeats   |   639 |
-| Distinct category and name pairs |   572 |
-| Distinct tool names              |   464 |
+| Categories                       |    15 |
+| All entries, including repeats   |   644 |
+| Distinct category and name pairs |   577 |
+| Distinct tool names              |   469 |
 
 ---
 

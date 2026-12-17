@@ -29,7 +29,7 @@
 
 ## Dependency and Model Safety
 
-These references cover dependencies, container images and AI models. The lab does not install or run these tools.
+These references cover dependencies, container images and AI models. The lab does not install or run these tools. See the [WSL 2 test results and ModelScan fix](wsl-checks.md).
 
 | Resource                       | What to check                                                                         |
 | ------------------------------ | ------------------------------------------------------------------------------------- |

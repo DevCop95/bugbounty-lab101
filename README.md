@@ -462,7 +462,7 @@ See troubleshooting in `legacy-vm-practice/README.md` (Host-Only Adapter, NAT, f
 
 [safety]: docs/recursos/learning-resources.md#dependency-and-model-safety
 
-Full list at [`docs/recursos/learning-resources.md`](docs/recursos/learning-resources.md).
+See the [WSL 2 test results and ModelScan fix](docs/recursos/wsl-checks.md) or browse the [full list of learning resources](docs/recursos/learning-resources.md).
 
 ---
 

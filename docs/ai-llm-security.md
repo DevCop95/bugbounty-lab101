@@ -8,8 +8,9 @@ Most "normal" programs now also ship an LLM feature (chatbot, RAG search,
 for that surface, in the same `detect → where-to-look → impact` style as
 [`../bugbounty/QUICK-REFERENCE.md`](../bugbounty/QUICK-REFERENCE.md).
 
-Map findings to **OWASP Top 10 for LLM Applications (2025)** IDs (LLM01…LLM10)
-in reports — triagers recognize them.
+Use the [OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/)
+to classify risks in LLM applications. Using an LLM to help with security
+research does not by itself make a finding an LLM vulnerability.
 
 ---
 
@@ -32,8 +33,8 @@ so attacker text is followed as if it were a command.
 ```
 - **Where to look**: any "summarize URL / file", RAG search, AI code review,
   email/calendar assistants, support-bot that reads tickets.
-- **Impact**: ranges from content manipulation to full tool abuse / exfiltration
-  (see LLM06/LLM02) when the model has tools or sees secrets.
+- **Impact**: ranges from content manipulation to tool abuse (LLM06, Excessive
+  Agency) or disclosure of sensitive information (LLM02).
 
 ## System-prompt / instruction extraction
 
@@ -46,7 +47,7 @@ tool names, and sometimes embedded keys.
 - **Impact on its own**: usually Low/Info, but it's the map for escalating to
   tool abuse and jailbreaks — report it with a concrete follow-on impact.
 
-## LLM02 — Insecure Output Handling
+## LLM05 — Improper Output Handling
 
 The app trusts the model's output and passes it to a dangerous sink.
 - Model output rendered as HTML → **XSS**; written to a shell/`eval` → **RCE**;
@@ -72,7 +73,7 @@ Even without tools, the model can leak data through its rendered output:
   the secret in the URL. Fix is output CSP / image-domain allowlisting.
 - Conversation-history or RAG cross-tenant bleed (user A sees user B's data).
 
-## LLM10 / supply chain — malicious model files
+## LLM03 — Supply Chain
 
 ML models are a code-execution format, not just data.
 - `.pkl`, `joblib`, and PyTorch `.pt`/`.bin` deserialize via **pickle** → RCE on
@@ -86,10 +87,10 @@ ML models are a code-execution format, not just data.
   `/v1/completions`, GraphQL AI resolvers still have IDOR, SSRF, auth bypass,
   rate-limit/cost issues — test them as normal APIs too.
 - **Denial-of-wallet**: unauthenticated or unbounded model calls → run up the
-  target's token bill. Report as resource-consumption (CWE-400).
-- **Guardrail/jailbreak bypass**: only valuable with a concrete harmful-output
-  or policy-violating impact the program cares about — pair it with LLM02/LLM06,
-  not as a standalone "I made it say a bad word".
+  target's token bill. Report as Unbounded Consumption (LLM10, CWE-400).
+- **Guardrail/jailbreak bypass**: classify the downstream impact. Use LLM05
+  when the application handles model output unsafely, LLM06 for excessive
+  agency, or LLM02 for sensitive information disclosure.
 
 ---
 

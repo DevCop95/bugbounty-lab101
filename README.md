@@ -376,7 +376,7 @@ bugbounty-lab/
 ├── docs/
 │   ├── hackerone-workflow.md       # H1 methodology: choose program, dedup, quality
 │   ├── agent-workflow.md           # Two-agent investigator + verifier workflow
-│   ├── ai-llm-security.md          # OWASP LLM Top 10 & AI attack surfaces
+│   ├── ai-llm-security.md          # LLM application security and AI-assisted research
 │   ├── ai-assisted-code-review.md  # AI-assisted code/JS review
 │   ├── known-cve-watchlist.md      # Most reported CVEs in Hacktivity
 │   ├── known-cwe-watchlist.md      # Most reported vuln classes in Hacktivity
@@ -444,6 +444,7 @@ See troubleshooting in `legacy-vm-practice/README.md` (Host-Only Adapter, NAT, f
 | [HackerOne Directory](https://hackerone.com/directory/programs)          | Choose program by scope and response stats           |
 | [PortSwigger Web Security Academy](https://portswigger.net/web-security) | Technical fundamentals of web vulnerabilities        |
 | [Dependency and model safety][safety]                                    | Package inventories, licenses and AI model checks    |
+| [AI & LLM Security Research](docs/ai-llm-security.md)                     | Agent permissions, RAG isolation and evidence        |
 
 </div>
 

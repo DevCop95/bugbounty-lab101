@@ -500,6 +500,9 @@ vuln_scan() {
 
         echo -e "${YELLOW}[2.2] CORS misconfiguration${NC}"
         nuclei -l "$nuclei_targets" "${hdr_args[@]}" -rl "$RATE_LIMIT" -tags cors -o "$OUTPUT_DIR/cors.txt" -silent 2>/dev/null || true
+
+        echo -e "${YELLOW}[2.2b] Modern-web templates (smuggling, cache, prototype pollution)${NC}"
+        nuclei -l "$nuclei_targets" "${hdr_args[@]}" -rl "$RATE_LIMIT" -tags smuggling,cache,prototype-pollution -o "$OUTPUT_DIR/modern_web.txt" -silent 2>/dev/null || true
     else
         echo -e "${YELLOW}  [!] nuclei not installed; skipping template scans${NC}"
     fi

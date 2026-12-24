@@ -108,6 +108,31 @@ class ReconUtilsTests(unittest.TestCase):
         self.assertTrue(any("/download?" in u for u in (buckets / "candidates_lfi.txt").read_text(encoding="utf-8").splitlines()))
         self.assertTrue(any("/users/1045/" in u for u in (buckets / "candidates_idor.txt").read_text(encoding="utf-8").splitlines()))
 
+    def test_modern_web_buckets_cspt_and_cache_deception(self):
+        src = self.work / "urls.txt"
+        src.write_text(
+            "\n".join(
+                [
+                    "https://example.com/app?endpoint=/api/user/1",
+                    "https://example.com/account/settings",
+                    "https://example.com/blog/post?title=hello",
+                ]
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        clean_out = self.work / "clean.txt"
+        params_out = self.work / "params.txt"
+        buckets = self.work / "buckets"
+        clean_and_bucket_urls([src], clean_out, params_out, buckets)
+
+        cspt = (buckets / "candidates_cspt.txt").read_text(encoding="utf-8")
+        cache = (buckets / "candidates_cache_deception.txt").read_text(encoding="utf-8")
+        self.assertIn("endpoint=", cspt)
+        self.assertIn("/account/settings", cache)
+        # A plain content path with no sensitive segment must not be flagged.
+        self.assertNotIn("/blog/post", cache)
+
     def test_diff_baseline_emits_only_newly_seen_items(self):
         cur = self.work / "cur.txt"
         base = self.work / ".baseline" / "subs.txt"

@@ -88,10 +88,25 @@ BUCKET_PARAM_HINTS: dict[str, set[str]] = {
         "org_id", "tenant", "tenant_id", "project_id", "member_id", "uuid",
         "token",
     },
+    "candidates_cspt.txt": {
+        "path", "endpoint", "resource", "api", "route", "module", "action",
+        "page", "file", "ref", "next", "redirect", "url", "uri", "id", "name",
+    },
 }
+
+# Buckets filled from the request path, not from parameter names.
+PATH_ONLY_BUCKETS = ("candidates_cache_deception.txt",)
 
 IDOR_PATH_RE = re.compile(
     r"/(?:[0-9]{2,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:/|$)",
+    re.IGNORECASE,
+)
+
+# Authenticated/dynamic endpoints whose response could be cached if the path is
+# suffixed with a static-looking extension or segment (web cache deception).
+CACHE_DECEPTION_PATH_RE = re.compile(
+    r"/(?:account|profile|settings|admin|dashboard|billing|invoice|orders?|"
+    r"wallet|payment|checkout|user|users|me|session|api)(?:/|$)",
     re.IGNORECASE,
 )
 
@@ -190,6 +205,8 @@ def clean_and_bucket_urls(
     seen_signatures: dict[tuple[str, str, str, tuple[str, ...]], str] = {}
     all_params: set[str] = set()
     buckets: dict[str, set[str]] = {name: set() for name in BUCKET_PARAM_HINTS}
+    for name in PATH_ONLY_BUCKETS:
+        buckets[name] = set()
 
     for src in input_files:
         if not src.is_file():
@@ -225,6 +242,8 @@ def clean_and_bucket_urls(
                     buckets[bucket_name].add(rep_url)
             if IDOR_PATH_RE.search(parsed.path or ""):
                 buckets["candidates_idor.txt"].add(rep_url)
+            if CACHE_DECEPTION_PATH_RE.search(parsed.path or ""):
+                buckets["candidates_cache_deception.txt"].add(rep_url)
 
     clean_urls = sorted(seen_signatures.values())
     sorted_params = sorted(all_params)

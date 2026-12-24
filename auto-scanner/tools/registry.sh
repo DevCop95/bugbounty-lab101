@@ -348,6 +348,20 @@ TOOLS_EXPLOIT_WEB[bruno]="exploit_web|api|testing|open_source|4-7|https://github
 TOOLS_EXPLOIT_WEB[weevely]="exploit_web|webshell|php|backdoor|5-8|https://github.com/epinna/weevely3"
 TOOLS_EXPLOIT_WEB[phpmeterpreter]="exploit_web|webshell|php|meterpreter|6-9|part_of_metasploit"
 
+# --- Request Smuggling (modern web, 2026) ---
+TOOLS_EXPLOIT_WEB[smuggler]="exploit_web|request_smuggling|cl_te|te_cl|6-9|https://github.com/defparam/smuggler"
+TOOLS_EXPLOIT_WEB[h2csmuggler]="exploit_web|request_smuggling|h2c_upgrade|proxy_bypass|6-9|https://github.com/BishopFox/h2csmuggler"
+
+# --- Cache Attacks (modern web, 2026) ---
+TOOLS_EXPLOIT_WEB[wcvs]="exploit_web|cache_deception|cache_poisoning|web_cache|5-8|https://github.com/Hackmanit/Web-Cache-Vulnerability-Scanner"
+
+# --- Supply Chain (modern web, 2026) ---
+TOOLS_EXPLOIT_WEB[confused]="exploit_web|dependency_confusion|npm_pypi|internal_package|5-8|https://github.com/visma-prodsec/confused"
+TOOLS_EXPLOIT_WEB[snync]="exploit_web|dependency_confusion|namespace|supply_chain|4-7|https://github.com/snyk-labs/snync"
+
+# --- Prototype Pollution (modern web, 2026) ---
+TOOLS_EXPLOIT_WEB[ppmap]="exploit_web|prototype_pollution|client_side|gadget_scan|5-8|https://github.com/kleiton0x00/ppmap"
+
 # ============================================
 # CATEGORY 4: BRUTE FORCE
 # ============================================
@@ -876,6 +890,21 @@ TOOLS_DEFENSIVE[modelscan]="defensive|model|model_files|Model file coverage|unra
 TOOLS_DEFENSIVE[promptfoo]="defensive|evaluation|json_schema|Response validation|unrated|https://github.com/promptfoo/promptfoo"
 
 # ============================================
+# CATEGORY 16: AI / AGENT OFFENSIVE
+# ============================================
+
+# Catalog only. Offensive probes for LLMs, AI agents and MCP servers. Like the
+# defensive category they have no target or automatic scan step: run them
+# yourself against a target that scope_guard.py has already authorized. The risk
+# field is unrated because each tool drives a different manual workflow.
+declare -A TOOLS_AI_OFFENSIVE
+TOOLS_AI_OFFENSIVE[garak]="ai-offensive|llm|vulnerability_scan|Prompt injection, jailbreak and leakage probes|unrated|https://github.com/NVIDIA/garak"
+TOOLS_AI_OFFENSIVE[agentic_security]="ai-offensive|llm|red_team|Agentic LLM vulnerability scanner and fuzzer|unrated|https://github.com/msoedov/agentic_security"
+TOOLS_AI_OFFENSIVE[agentic-radar]="ai-offensive|agent|workflow_scan|Maps agent workflows and flags unsafe tools|unrated|https://github.com/splx-ai/agentic-radar"
+TOOLS_AI_OFFENSIVE[snyk-agent-scan]="ai-offensive|mcp|server_scan|Scans MCP servers and agents for tool poisoning (formerly Invariant mcp-scan)|unrated|https://github.com/snyk/agent-scan"
+TOOLS_AI_OFFENSIVE[spikee]="ai-offensive|llm|prompt_injection|Prompt injection toolkit for enterprise evaluation|unrated|https://github.com/ReversecLabs/spikee"
+
+# ============================================
 # QUERY FUNCTIONS
 # ============================================
 
@@ -891,14 +920,28 @@ _search_defensive_tools() {
     done
 }
 
+_search_ai_tools() {
+    local field="$1" query="$2" tool cat type func extra risk url
+    for tool in "${!TOOLS_AI_OFFENSIVE[@]}"; do
+        IFS='|' read -r cat type func extra risk url <<< "${TOOLS_AI_OFFENSIVE[$tool]}"
+        if [[ "$field" == category && "$cat" == *"$query"* ]]; then
+            echo "  $tool: $type | $func | Risk: $risk"
+        elif [[ "$field" == function && "$func" == *"$query"* ]]; then
+            echo "  $tool [$cat]: $extra | Risk: $risk"
+        fi
+    done
+}
+
 # Search tools by category
 search_by_category() {
     local category="$1"
     echo "=== Tools in category: $category ==="
     _search_defensive_tools category "$category"
+    _search_ai_tools category "$category"
     for registry in TOOLS_RECON TOOLS_WEB TOOLS_EXPLOIT_WEB TOOLS_BRUTE TOOLS_ENUM TOOLS_EXPLOIT TOOLS_POST TOOLS_TRAFFIC TOOLS_WIRELESS TOOLS_SNIFF TOOLS_SOCIAL TOOLS_FORENSICS TOOLS_PASSWORD TOOLS_REVERSING; do
-        for tool in "${!registry[@]}"; do
-            IFS='|' read -r cat type func extra risk url <<< "${registry[$tool]}"
+        local -n _reg="$registry"
+        for tool in "${!_reg[@]}"; do
+            IFS='|' read -r cat type func extra risk url <<< "${_reg[$tool]}"
             if [[ "$cat" == *"$category"* ]]; then
                 echo "  $tool: $type | $func | Risk: $risk"
             fi
@@ -911,9 +954,11 @@ search_by_function() {
     local function="$1"
     echo "=== Tools for: $function ==="
     _search_defensive_tools function "$function"
+    _search_ai_tools function "$function"
     for registry in TOOLS_RECON TOOLS_WEB TOOLS_EXPLOIT_WEB TOOLS_BRUTE TOOLS_ENUM TOOLS_EXPLOIT TOOLS_POST TOOLS_TRAFFIC TOOLS_WIRELESS TOOLS_SNIFF TOOLS_SOCIAL TOOLS_FORENSICS TOOLS_PASSWORD TOOLS_REVERSING; do
-        for tool in "${!registry[@]}"; do
-            IFS='|' read -r cat type func extra risk url <<< "${registry[$tool]}"
+        local -n _reg="$registry"
+        for tool in "${!_reg[@]}"; do
+            IFS='|' read -r cat type func extra risk url <<< "${_reg[$tool]}"
             if [[ "$func" == *"$function"* ]]; then
                 echo "  $tool [$cat]: $extra | Risk: $risk"
             fi
@@ -942,6 +987,15 @@ check_defensive_tools() {
     return "$status"
 }
 
+# Check the AI/agent offensive tools without invoking them.
+check_ai_tools() {
+    local tool status=0
+    for tool in "${!TOOLS_AI_OFFENSIVE[@]}"; do
+        check_tool "$tool" || status=1
+    done
+    return "$status"
+}
+
 # Verify all tools
 check_all_tools() {
     echo "=== Tool Verification ==="
@@ -950,7 +1004,8 @@ check_all_tools() {
     local missing=0
     
     for registry in TOOLS_RECON TOOLS_WEB TOOLS_EXPLOIT_WEB TOOLS_BRUTE TOOLS_ENUM TOOLS_EXPLOIT TOOLS_POST TOOLS_TRAFFIC TOOLS_WIRELESS TOOLS_SNIFF TOOLS_SOCIAL TOOLS_FORENSICS TOOLS_PASSWORD TOOLS_REVERSING; do
-        for tool in "${!registry[@]}"; do
+        local -n _reg="$registry"
+        for tool in "${!_reg[@]}"; do
             if command -v "$tool" &>/dev/null; then
                 ((installed++))
             else
@@ -1005,8 +1060,11 @@ generate_matrix() {
     echo ""
     echo "PHASE 6: EXFILTRATION"
     echo "  chisel, socat, netcat, meterpreter"
+    echo ""
+    echo "AI / AGENT TESTING (catalog: ai-offensive)"
+    echo "  mcp-probe, garak, agentic-radar, snyk-agent-scan, spikee"
 }
 
 echo "[✓] Tool Registry loaded"
 echo "    Search: search_by_category, search_by_function"
-echo "    Check:  check_tool, check_all_tools, check_defensive_tools"
+echo "    Check:  check_tool, check_all_tools, check_defensive_tools, check_ai_tools"

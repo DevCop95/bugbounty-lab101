@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.0] - 2026-12-24
+
+### Added
+
+- **AI/agent offensive catalog**: a new `ai-offensive` registry category (garak, agentic_security, agentic-radar, snyk-agent-scan, spikee) with `check_ai_tools`, mirroring the catalog-only `defensive` category so it stays out of `check_all_tools`.
+- **Modern-web entries** in the web-exploitation registry: request smuggling (smuggler, h2csmuggler), cache deception/poisoning (wcvs), dependency confusion (confused, snync) and prototype pollution (ppmap).
+- **`mcp-probe <url>` subcommand** and `scripts/mcp_probe.py`: a read-only JSON-RPC/MCP conformance probe applying the OWASP WSTG-APIT-13 method (envelope vs HTTP status, parse/method/params errors, notification and batch handling, `server/discover`, `Origin`/`Host` validation). It authorizes the target through `scope_guard.py` before any request and is skipped under `BB_PASSIVE_ONLY`.
+- **New recon buckets**: `clean-urls` now writes `candidates_cspt.txt` (client-side path traversal) and `candidates_cache_deception.txt`; `vuln_scan` adds a Nuclei run with the `smuggling`, `cache` and `prototype-pollution` tags.
+- **Docs**: `docs/mcp-agent-testing.md` (envelope-first MCP testing guide) and AI/MCP rows in the CVE watchlist spanning 2025-2026 (CVE-2025-49596, CVE-2025-6514, CVE-2026-11624, CVE-2026-42559, CVE-2026-8446, CVE-2026-157950), including the Origin/Host validation flaws that map to the probe's transport checks.
+- Tests: `tests/test-ai-registry.sh`, `tests/test_mcp_probe.py`, and modern-web bucket coverage in `tests/test_recon_utils.py`.
+
+### Fixed
+
+- **Registry category lookups**: `search_by_category`, `search_by_function` and `check_all_tools` iterated the registries through indirect expansion `"${!registry[@]}"` with the array name held as a string, which expands to `0` under bash 5.2, so the fourteen main registries were never searched or counted. Bound each name with a nameref so every category is listed and counts are real.
+
+### Changed
+
+- Bumped `BB_VERSION` to `1.5.0`. The registry now holds 655 entries across 16 categories (480 distinct names).
+
 ## [1.4.0] - 2026-12-17
 
 ### Added

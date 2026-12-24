@@ -897,8 +897,9 @@ search_by_category() {
     echo "=== Tools in category: $category ==="
     _search_defensive_tools category "$category"
     for registry in TOOLS_RECON TOOLS_WEB TOOLS_EXPLOIT_WEB TOOLS_BRUTE TOOLS_ENUM TOOLS_EXPLOIT TOOLS_POST TOOLS_TRAFFIC TOOLS_WIRELESS TOOLS_SNIFF TOOLS_SOCIAL TOOLS_FORENSICS TOOLS_PASSWORD TOOLS_REVERSING; do
-        for tool in "${!registry[@]}"; do
-            IFS='|' read -r cat type func extra risk url <<< "${registry[$tool]}"
+        local -n _reg="$registry"
+        for tool in "${!_reg[@]}"; do
+            IFS='|' read -r cat type func extra risk url <<< "${_reg[$tool]}"
             if [[ "$cat" == *"$category"* ]]; then
                 echo "  $tool: $type | $func | Risk: $risk"
             fi
@@ -912,8 +913,9 @@ search_by_function() {
     echo "=== Tools for: $function ==="
     _search_defensive_tools function "$function"
     for registry in TOOLS_RECON TOOLS_WEB TOOLS_EXPLOIT_WEB TOOLS_BRUTE TOOLS_ENUM TOOLS_EXPLOIT TOOLS_POST TOOLS_TRAFFIC TOOLS_WIRELESS TOOLS_SNIFF TOOLS_SOCIAL TOOLS_FORENSICS TOOLS_PASSWORD TOOLS_REVERSING; do
-        for tool in "${!registry[@]}"; do
-            IFS='|' read -r cat type func extra risk url <<< "${registry[$tool]}"
+        local -n _reg="$registry"
+        for tool in "${!_reg[@]}"; do
+            IFS='|' read -r cat type func extra risk url <<< "${_reg[$tool]}"
             if [[ "$func" == *"$function"* ]]; then
                 echo "  $tool [$cat]: $extra | Risk: $risk"
             fi
@@ -950,7 +952,8 @@ check_all_tools() {
     local missing=0
     
     for registry in TOOLS_RECON TOOLS_WEB TOOLS_EXPLOIT_WEB TOOLS_BRUTE TOOLS_ENUM TOOLS_EXPLOIT TOOLS_POST TOOLS_TRAFFIC TOOLS_WIRELESS TOOLS_SNIFF TOOLS_SOCIAL TOOLS_FORENSICS TOOLS_PASSWORD TOOLS_REVERSING; do
-        for tool in "${!registry[@]}"; do
+        local -n _reg="$registry"
+        for tool in "${!_reg[@]}"; do
             if command -v "$tool" &>/dev/null; then
                 ((installed++))
             else

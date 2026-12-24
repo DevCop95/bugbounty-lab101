@@ -67,12 +67,13 @@ search_by_category ai-offensive
 Verify affected versions on each NVD page before acting on an entry. These are
 tracked in [`known-cve-watchlist.md`](known-cve-watchlist.md).
 
-| CVE | Product | Lesson |
-| --- | --- | --- |
-| [CVE-2025-49596](https://nvd.nist.gov/vuln/detail/CVE-2025-49596) | MCP Inspector `< 0.14.1` | A dev MCP tool with no auth plus CSRF reached `localhost` and ran code |
-| [CVE-2025-6514](https://nvd.nist.gov/vuln/detail/CVE-2025-6514) | `mcp-remote` | OS command injection from a crafted `authorization_endpoint` on an untrusted MCP server |
-| [CVE-2025-53109](https://nvd.nist.gov/vuln/detail/CVE-2025-53109) | Filesystem MCP server `< 0.6.4` | A path-restriction bypass let the server read and write outside allowed directories |
-| [CVE-2025-52882](https://nvd.nist.gov/vuln/detail/CVE-2025-52882) | Claude Code IDE extensions | An unauthenticated WebSocket let a malicious site connect and execute code |
+| CVE | Product | Maps to | Lesson |
+| --- | --- | --- | --- |
+| [CVE-2026-11624](https://nvd.nist.gov/vuln/detail/CVE-2026-11624) | MCP SDK `< 0.25.0` | `bad_origin` | CVSS 9.4 — servers could not validate `Origin`, enabling DNS rebinding against local MCP servers |
+| [CVE-2026-42559](https://nvd.nist.gov/vuln/detail/CVE-2026-42559) | RMCP `< 1.4.0` | `bad_host` | The Streamable HTTP server did not validate the `Host` header |
+| [CVE-2025-49596](https://nvd.nist.gov/vuln/detail/CVE-2025-49596) | MCP Inspector `< 0.14.1` | transport auth | No auth plus CSRF reached `localhost` and ran code |
+| [CVE-2025-6514](https://nvd.nist.gov/vuln/detail/CVE-2025-6514) | `mcp-remote` | untrusted peer | OS command injection from a crafted `authorization_endpoint` on an untrusted MCP server |
+| [CVE-2026-8446](https://nvd.nist.gov/vuln/detail/CVE-2026-8446) | IBM Langflow `1.0.0`–`1.10.3` | authn | Authentication bypass in the MCP composer endpoint |
 
 The pattern repeats: the dangerous surface is the transport and its trust
 controls — authentication, `Origin` and `Host` validation, the untrusted peer on

@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file.
 - **Modern-web entries** in the web-exploitation registry: request smuggling (smuggler, h2csmuggler), cache deception/poisoning (wcvs), dependency confusion (confused, snync) and prototype pollution (ppmap).
 - **`mcp-probe <url>` subcommand** and `scripts/mcp_probe.py`: a read-only JSON-RPC/MCP conformance probe applying the OWASP WSTG-APIT-13 method (envelope vs HTTP status, parse/method/params errors, notification and batch handling, `server/discover`, `Origin`/`Host` validation). It authorizes the target through `scope_guard.py` before any request and is skipped under `BB_PASSIVE_ONLY`.
 - **New recon buckets**: `clean-urls` now writes `candidates_cspt.txt` (client-side path traversal) and `candidates_cache_deception.txt`; `vuln_scan` adds a Nuclei run with the `smuggling`, `cache` and `prototype-pollution` tags.
-- **Docs**: `docs/mcp-agent-testing.md` (envelope-first MCP testing guide) and AI/MCP rows in the CVE watchlist (CVE-2025-49596, CVE-2025-6514, CVE-2025-53109, CVE-2025-52882).
+- **Docs**: `docs/mcp-agent-testing.md` (envelope-first MCP testing guide) and AI/MCP rows in the CVE watchlist spanning 2025-2026 (CVE-2025-49596, CVE-2025-6514, CVE-2026-11624, CVE-2026-42559, CVE-2026-8446, CVE-2026-157950), including the Origin/Host validation flaws that map to the probe's transport checks.
 - Tests: `tests/test-ai-registry.sh`, `tests/test_mcp_probe.py`, and modern-web bucket coverage in `tests/test_recon_utils.py`.
 
 ### Fixed

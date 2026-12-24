@@ -40,6 +40,8 @@ readonly PROGRAMS_DIR="$REPO_ROOT/programs"
 readonly SCOPE_GUARD="$REPO_ROOT/scripts/scope_guard.py"
 # shellcheck disable=SC2034
 readonly RECON_UTILS="$REPO_ROOT/scripts/recon_utils.py"
+# shellcheck disable=SC2034
+readonly MCP_PROBE="$REPO_ROOT/scripts/mcp_probe.py"
 
 normalize_target() {
     python3 "$SCOPE_GUARD" --normalize "$1"

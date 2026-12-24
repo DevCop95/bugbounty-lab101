@@ -1185,6 +1185,20 @@ case "${1:-help}" in
         generate_report "$SCOPE_TARGET"
         mark_phase_done "$SCOPE_TARGET" "report"
         ;;
+    mcp-probe)
+        _mcp_target="${2:-}"
+        if [ -z "$_mcp_target" ]; then
+            echo -e "${RED}Usage: $0 mcp-probe <https://host/path>${NC}" >&2
+            exit 1
+        fi
+        _mcp_host=$(python3 -c 'import sys, urllib.parse as u; print(u.urlparse(sys.argv[1]).netloc or "mcp")' "$_mcp_target")
+        _mcp_rl=$(resolve_program_rate_limit "$_mcp_target" "$PROGRAMS_DIR")
+        python3 "$MCP_PROBE" \
+            --programs-dir "$PROGRAMS_DIR" \
+            --rate-limit "$_mcp_rl" \
+            --output "$REPORTS_DIR/$_mcp_host/mcp_probe.txt" \
+            "$_mcp_target" || exit 1
+        ;;
     platforms)
         show_platforms
         ;;
@@ -1241,6 +1255,7 @@ case "${1:-help}" in
         echo "  brute <domain>                   - Brute force only"
         echo "  secrets <domain>                 - Secrets only"
         echo "  api <domain>                     - APIs only"
+        echo "  mcp-probe <url>                  - Read-only JSON-RPC/MCP conformance probe (WSTG-APIT-13)"
         echo "  encode <domain>                  - Encoding bypass techniques"
         echo "  report <domain>                  - Generate report with telemetry summary"
         echo "  platforms                        - View platforms"

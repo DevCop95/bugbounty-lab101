@@ -55,7 +55,7 @@ EOF
 
 # 1. BB_VERSION consistency (single source in common.sh)
 ver_out="$(bash "$TMP_REPO/bugbounty/bugbounty-hunter.sh" --version)"
-if [ "$ver_out" != "bugbounty-hunter 1.4.0" ]; then
+if [ "$ver_out" != "bugbounty-hunter 1.5.0" ]; then
     echo "Unexpected BB_VERSION output: $ver_out" >&2
     exit 1
 fi

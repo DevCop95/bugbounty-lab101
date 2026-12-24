@@ -13,7 +13,7 @@
 
 ### Bug Bounty Workspace for HackerOne Researchers
 
-[![Release v1.4.0](https://img.shields.io/badge/release-v1.4.0-2563EB?style=for-the-badge)](https://github.com/DevCop95/bugbounty-lab101/releases/tag/v1.4.0)
+[![Release v1.5.0](https://img.shields.io/badge/release-v1.5.0-2563EB?style=for-the-badge)](https://github.com/DevCop95/bugbounty-lab101/releases/tag/v1.5.0)
 [![Stars](https://img.shields.io/github/stars/DevCop95/bugbounty-lab101?style=for-the-badge&color=FFD700)](https://github.com/DevCop95/bugbounty-lab101/stargazers)
 [![Forks](https://img.shields.io/github/forks/DevCop95/bugbounty-lab101?style=for-the-badge&color=557C94)](https://github.com/DevCop95/bugbounty-lab101/network/members)
 [![License](https://img.shields.io/github/license/DevCop95/bugbounty-lab101?style=for-the-badge&color=00CA4E)](LICENSE)
@@ -26,11 +26,15 @@
 
 ---
 
-## What's new in v1.4.0
+## What's new in v1.5.0
 
-The new `defensive` category lists OpenSSF Scorecard, Trivy, OSV-Scanner, ModelScan and Promptfoo. After loading the registry in Bash, run `check_defensive_tools` to see which commands are on your `PATH`.
+This release follows where bug bounty is heading: AI agents, MCP and the current web techniques.
 
-See the [WSL 2 results and ModelScan compatibility fix](docs/recursos/wsl-checks.md), the updated [phase table](#tool-matrix-by-phase) and the [release notes](https://github.com/DevCop95/bugbounty-lab101/releases/tag/v1.4.0).
+- A new `ai-offensive` registry category (garak, agentic_security, agentic-radar, snyk-agent-scan, spikee) with `check_ai_tools`, alongside modern-web entries for request smuggling, cache deception, dependency confusion and prototype pollution.
+- A read-only `mcp-probe <url>` subcommand that applies the OWASP WSTG-APIT-13 method to a JSON-RPC/MCP endpoint, plus [the testing guide](docs/mcp-agent-testing.md).
+- `clean-urls` now buckets client-side path traversal and cache-deception leads, and `vuln_scan` runs the smuggling, cache and prototype-pollution Nuclei tags.
+
+See [the JSON-RPC/MCP testing guide](docs/mcp-agent-testing.md), the updated [phase table](#tool-matrix-by-phase) and [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -197,8 +201,9 @@ All active scanning commands in `bugbounty-hunter.sh` verify scope against activ
 | 4. Exploitation   | sqlmap, metasploit, xsser, wpscan, msfvenom, searchsp |
 | 5. Business Logic | auth flow, race cond, mass assn                       |
 | 6. API Testing    | swagger, graphql, nuclei                              |
-| 7. Chain Attacks  | CORS+CSRF, SSRF+RCE, IDOR+priv                        |
-| 8. Report         | H1 report (`.md`)                                     |
+| 7. AI / Agent     | mcp-probe, garak, agentic-radar, snyk-agent-scan      |
+| 8. Chain Attacks  | CORS+CSRF, SSRF+RCE, IDOR+priv                        |
+| 9. Report         | H1 report (`.md`)                                     |
 
 ---
 
@@ -445,6 +450,7 @@ See troubleshooting in `legacy-vm-practice/README.md` (Host-Only Adapter, NAT, f
 | [PortSwigger Web Security Academy](https://portswigger.net/web-security) | Technical fundamentals of web vulnerabilities        |
 | [Dependency and model safety][safety]                                    | Package inventories, licenses and AI model checks    |
 | [AI & LLM Security Research](docs/ai-llm-security.md)                     | Agent permissions, RAG isolation and evidence        |
+| [JSON-RPC and MCP Testing](docs/mcp-agent-testing.md)                     | Envelope-first MCP checks, mcp-probe and AI tooling   |
 
 </div>
 
@@ -480,10 +486,10 @@ The **400+ tools** badge counts distinct names in `auto-scanner/tools/registry.s
 
 | Registry contents                | Count |
 | -------------------------------- | ----: |
-| Categories                       |    15 |
-| All entries, including repeats   |   644 |
-| Distinct category and name pairs |   577 |
-| Distinct tool names              |   469 |
+| Categories                       |    16 |
+| All entries, including repeats   |   655 |
+| Distinct category and name pairs |   588 |
+| Distinct tool names              |   480 |
 
 ---
 

@@ -1060,6 +1060,9 @@ generate_matrix() {
     echo ""
     echo "PHASE 6: EXFILTRATION"
     echo "  chisel, socat, netcat, meterpreter"
+    echo ""
+    echo "AI / AGENT TESTING (catalog: ai-offensive)"
+    echo "  mcp-probe, garak, agentic-radar, snyk-agent-scan, spikee"
 }
 
 echo "[✓] Tool Registry loaded"
